@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FitLife Blog • Sağlık, Spor ve Beslenme</title>
+    <meta name="description" content="FitLife: Antrenman programları, beslenme ipuçları ve sağlıklı yaşam rehberleri." />
+    <meta name="author" content="FitLife" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FitLife Blog • Sağlık, Spor ve Beslenme" />
+    <meta property="og:description" content="Antrenman, beslenme ve yaşam tarzı yazıları." />
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FitLife Blog" />
+    <meta name="twitter:description" content="Antrenman, beslenme ve yaşam tarzı yazıları." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --background: #0a1727; /* lacivert taban */
+        --surface: #0f2236;    /* kart ve yüzeyler için koyu lacivert */
+        --muted: #aeb7c3;      /* yumuşak mavi-gri */
+        --text: #f5efe6;       /* bej metin */
+        --primary: #e6c79c;    /* bej vurgular */
+        --border: #1a2a3a;     /* lacivert sınır */
+        --accent: #f0e3c1;     /* açık bej vurgu */
+        --maxw: 1100px;
+        --headerBg: rgba(10, 23, 39, 0.7);
+        --backgroundGradient: linear-gradient(180deg, #091425 0%, #0e1d2e 100%);
+      }
+      [data-theme="light"] {
+        --background: #fbfdff; /* daha yumuşak açık zemin */
+        --surface: #ffffff;
+        --muted: #6b7280;      /* yumuşak gri */
+        --text: #0f172a;
+        --primary: #16a34a;    /* yumuşak yeşil */
+        --border: #e7ebf0;
+        --accent: #a7f3d0;     /* pastel vurgu */
+        --headerBg: rgba(255, 255, 255, 0.75);
+        --backgroundGradient: linear-gradient(180deg, #ffffff 0%, #f5f7fb 100%);
+      }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 1px, 1px); white-space: nowrap; border: 0;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        color: var(--text);
+        background: var(--backgroundGradient);
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; height: auto; display: block; }
+
+      .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 1rem; }
+
+      header {
+        position: sticky; top: 0; z-index: 10;
+        background: var(--headerBg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex; align-items: center; justify-content: space-between;
+        height: 64px;
+      }
+      .brand { display: flex; align-items: baseline; gap: .5rem; }
+      .brand__logo {
+        width: 28px; height: 28px; border-radius: 8px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: inline-block;
+      }
+      .brand__logo-img {
+        width: 28px; height: 28px; border-radius: 8px;
+        object-fit: cover; display: inline-block;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .brand__name { font-weight: 700; letter-spacing: .2px; }
+      nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
+      nav a { color: var(--muted); }
+      nav a:hover { color: var(--text); }
+
+      .hero { padding: 56px 0 28px; border-bottom: 1px solid var(--border); }
+      .hero h1 {
+        margin: 0 0 .5rem; font-family: 'Playfair Display', Georgia, serif; font-size: 40px; line-height: 1.1;
+        background: linear-gradient(135deg, #ffffff, #a7f3d0);
+        -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      }
+      .hero p { margin: 0; color: var(--muted); max-width: 60ch; }
+
+      main { padding: 28px 0 56px; }
+      .layout { display: grid; grid-template-columns: 1fr; gap: 24px; }
+      @media (min-width: 960px) { .layout { grid-template-columns: 2fr 1fr; } }
+
+      .card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 720px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform .2s ease, border-color .2s ease;
+      }
+      .card:hover { transform: translateY(-2px); border-color: #2a3748; }
+      .card__media { aspect-ratio: 16/9; background: var(--surface); }
+      .card__body { padding: 16px; display: grid; gap: 10px; }
+      .meta { color: var(--muted); font-size: 14px; }
+      .read-more { color: var(--primary); font-weight: 600; }
+
+      aside { display: grid; gap: 16px; }
+      .widget { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+      .widget h3 { margin: 0 0 8px; font-size: 18px; }
+      .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tag { font-size: 13px; color: var(--muted); border: 1px solid var(--border); padding: 6px 10px; border-radius: 999px; }
+
+      .newsletter { margin-top: 8px; }
+      .newsletter form { display: flex; gap: 8px; }
+      .newsletter input[type="email"] { flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+      .newsletter button { padding: 10px 14px; border-radius: 10px; border: 0; background: var(--primary); color: #062e12; font-weight: 700; cursor: pointer; }
+
+      footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); }
+      .footer__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .social { display: flex; gap: 12px; }
+      .social a { color: var(--muted); }
+      .social a:hover { color: var(--text); }
+
+      .theme-toggle {
+        position: fixed; top: 12px; right: 12px; z-index: 50;
+        width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        display: inline-grid; place-items: center; cursor: pointer;
+        box-shadow: 0 2px 12px rgba(0,0,0,.1);
+      }
+      .theme-toggle:hover { transform: translateY(-1px); }
+    </style>
+  </head>
+  <body>
+    <header role="banner">
+      <div class="container nav" aria-label="Ana gezinme">
+        <div class="brand">
+          <img class="brand__logo-img" width="50px" height="50px" src="../img/dambil.jpg" alt="FitLife logo" />
+          <span class="brand__name">FitLife</span>
+        </div>
+        <nav aria-label="Birincil">
+          <ul>
+            <li><a href="#">Anasayfa</a></li>
+            <li><a href="#">Programlar</a></li>
+            <li><a href="#">Beslenme</a></li>
+            <li><a href="#">Egzersizler</a></li>
+            <li><a href="#">Hakkında</a></li>
+            <li><a href="#">İletişim</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Temayı değiştir" title="Temayı değiştir" 
+    >🌙</button>
+
+    <section class="hero">
+      <div class="container">
+        <h1>FitLife Blog</h1>
+        <p>Performansını artır, daha iyi beslen, sürdürülebilir alışkanlıklar edin. Bilim destekli içerikler ve pratik rehberlerle sağlıklı yaşam yolculuğunu güçlendir.</p>
+      </div>
+    </section>
+
+    <main id="icerik" class="container" role="main">
+      <div class="layout">
+        <section aria-labelledby="son-yazilar-baslik">
+          <h2 id="son-yazilar-baslik" class="sr-only">Son Yazılar</h2>
+          <div class="card-grid">
+            <article class="card" aria-labelledby="yazi1-baslik">
+              <div class="card__media" aria-hidden="true"></div>
+              <div class="card__body">
+                <div class="meta">12 Ağustos 2025 • Güç Antrenmanı</div>
+                <h3 id="yazi1-baslik">5x5 ile Güç Kazanma Rehberi</h3>
+                <p>Temel bileşik hareketlerle güç artışı sağlamak için set/tekrar, dinlenme ve progresyon ipuçları.</p>
+                <a class="read-more" href="#">Devamını oku →</a>
+              </div>
+            </article>
+
+            <article class="card" aria-labelledby="yazi2-baslik">
+              <div class="card__media" aria-hidden="true"></div>
+              <div class="card__body">
+                <div class="meta">9 Ağustos 2025 • Beslenme</div>
+                <h3 id="yazi2-baslik">Antrenman Öncesi ve Sonrası Beslenme</h3>
+                <p>Karbonhidrat, protein ve elektrolit dengesini kurarak performansı ve toparlanmayı maksimize et.</p>
+                <a class="read-more" href="#">Devamını oku →</a>
+              </div>
+            </article>
+
+            <article class="card" aria-labelledby="yazi3-baslik">
+              <div class="card__media" aria-hidden="true"></div>
+              <div class="card__body">
+                <div class="meta">2 Ağustos 2025 • Hareketlilik</div>
+                <h3 id="yazi3-baslik">Günlük 10 Dakika Mobilite Rutini</h3>
+                <p>Kalça, omuz ve omurga odaklı kısa bir mobilite akışı ile duruşu ve hareket kalitesini artır.</p>
+                <a class="read-more" href="#">Devamını oku →</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <aside aria-label="Kenar çubuğu">
+          <section class="widget">
+            <h3>Kategoriler</h3>
+            <nav aria-label="Kategoriler">
+              <ul>
+                <li><a href="#">Güç Antrenmanı</a></li>
+                <li><a href="#">Kardiyo</a></li>
+                <li><a href="#">Beslenme</a></li>
+                <li><a href="#">Mobilite</a></li>
+                <li><a href="#">Zihin & Uyku</a></li>
+              </ul>
+            </nav>
+          </section>
+
+          <section class="widget">
+            <h3>Popüler Yazılar</h3>
+            <ul>
+              <li><a href="#">Evde Ekipmansız 30 Dakika</a></li>
+              <li><a href="#">Yağ Yakımında Zone 2 Kardiyo</a></li>
+              <li><a href="#">Protein Zamanlaması Neden Önemli?</a></li>
+            </ul>
+          </section>
+
+          <section class="widget">
+            <h3>Etiketler</h3>
+            <div class="tag-list">
+              <a class="tag" href="#">#strength</a>
+              <a class="tag" href="#">#hypertrophy</a>
+              <a class="tag" href="#">#nutrition</a>
+              <a class="tag" href="#">#mobility</a>
+              <a class="tag" href="#">#recovery</a>
+            </div>
+          </section>
+
+          <section class="widget newsletter" aria-labelledby="bulten-baslik">
+            <h3 id="bulten-baslik">Bültene Katıl</h3>
+            <form action="#" method="post">
+              <label class="sr-only" for="email">E-posta</label>
+              <input id="email" name="email" type="email" placeholder="ornek@eposta.com" required />
+              <button type="submit">Abone Ol</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer role="contentinfo">
+      <div class="container footer__row">
+        <small>© <span id="yil"></span> FitLife. Tüm hakları saklıdır.</small>
+        <div class="social" aria-label="Sosyal bağlantılar">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="YouTube">YouTube</a>
+          <a href="#" aria-label="X (Twitter)">X</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function() {
+        const stored = localStorage.getItem('theme');
+        const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        const initial = stored || (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', initial);
+        function updateToggleButton() {
+          const btn = document.getElementById('theme-toggle');
+          if (!btn) return;
+          const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+          btn.textContent = isLight ? '🌙' : '☀️';
+          btn.setAttribute('aria-label', isLight ? 'Karanlık temaya geç' : 'Aydınlık temaya geç');
+          btn.title = isLight ? 'Karanlık temaya geç' : 'Aydınlık temaya geç';
+        }
+        function setTheme(next) {
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          updateToggleButton();
+        }
+        const toggleBtn = document.getElementById('theme-toggle');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function() {
+            const current = document.documentElement.getAttribute('data-theme') || 'dark';
+            setTheme(current === 'light' ? 'dark' : 'light');
+          });
+        }
+        updateToggleButton();
+      })();
+      document.getElementById('yil').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
+
+
